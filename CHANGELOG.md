@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added module-level documentation to the multi-logic reverse proxy script
 * Switched ESP8266 toolchain to MicroPython-hosted standalone esp-open-sdk
 * Bumped MicroPython to v1.27.0 for both ESP8266 and ESP32
+* Bumped MicroPython to v1.29.0 for ESP8266, using the same esptool version as its own CI
 * Bumped ESP-IDF to v5.5.3 for ESP32
 * Pinned Alpine to 3.19 for ESP8266 to avoid GCC 14 C23 incompatibility with Python 2.7
 * Replaced defunct jepler/esp-open-sdk with official MicroPython-hosted toolchain

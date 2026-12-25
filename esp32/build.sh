@@ -5,8 +5,8 @@ set -e +h
 
 export MAKEFLAGS="-j 16"
 
-export IDF_VERSION="v5.5.3"
-export MICROPYTHON_VERSION="v1.27.0"
+export IDF_VERSION="v5.5.4"
+export MICROPYTHON_VERSION="v1.29.0"
 
 cd ~
 

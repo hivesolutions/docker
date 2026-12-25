@@ -8,6 +8,7 @@ export MAKEFLAGS="-j 16"
 export TZ=Europe/London
 export DEBIAN_FRONTEND=noninteractive
 export PYTHON_VERSION="2.7.18"
+export ESPTOOL_VERSION="3.3.1"
 
 echo "Installing esp-open-sdk, Espressif ESP-IDF, and MicroPython dependencies..."
 echo "Europe/London" > /etc/timezone
@@ -29,3 +30,7 @@ popd
 wget "https://bootstrap.pypa.io/pip/2.7/get-pip.py"
 python get-pip.py "pip<21" "setuptools<45"
 pip install "pyyaml<5" serial
+
+# installs the esptool version used by the CI of MicroPython, required
+# to build the firmware images from the compiled binaries
+pip3 install --break-system-packages "esptool==$ESPTOOL_VERSION"

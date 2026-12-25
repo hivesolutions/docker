@@ -5,7 +5,7 @@ set -e +h
 
 export MAKEFLAGS="-j 16"
 
-export MICROPYTHON_VERSION="v1.27.0"
+export MICROPYTHON_VERSION="v1.29.0"
 
 cd ~
 
@@ -16,6 +16,11 @@ echo "Installing ESP SDK..."
 wget https://micropython.org/resources/xtensa-lx106-elf-standalone.tar.gz
 tar -zxf xtensa-lx106-elf-standalone.tar.gz
 rm xtensa-lx106-elf-standalone.tar.gz
+
+# removes the (very old) esptool bundled with the toolchain so that
+# the system wide one is used instead, the same way the MicroPython
+# CI does, as its options are not enough for the newer versions
+rm xtensa-lx106-elf/bin/esptool.py
 
 # adds the binaries to the path so that they can be used directly
 # in the new bash processed from now on (xtensa-lx106 refers to the
